@@ -1,7 +1,7 @@
-# Plain Keys dictionaries
+# Honest Keyboard dictionaries
 
 Word dictionaries for an iOS keyboard, one file per language, built from
-OpenSubtitles 2018 data. The keyboard app downloads them from this
+OpenSubtitles 2018 data. Honest Keyboard, the app they are made for, downloads them from this
 repository's releases when its user asks for a language; they are published
 here so that anyone can get the same files under the same licence as the data
 they come from.
@@ -26,8 +26,8 @@ format version.
 
 No account or API key is needed.
 
-- The newest manifest: `https://github.com/strihavkaJakub/plain-keys-dictionaries/releases/latest/download/manifest.json`
-- A file of that release: `https://github.com/strihavkaJakub/plain-keys-dictionaries/releases/download/<release>/<file>`,
+- The newest manifest: `https://github.com/strihavkaJakub/honest-keyboard-dictionaries/releases/latest/download/manifest.json`
+- A file of that release: `https://github.com/strihavkaJakub/honest-keyboard-dictionaries/releases/download/<release>/<file>`,
   where `<release>` is the manifest's `release` field.
 
 A release is never changed after it is published; a rebuild comes out as a new
