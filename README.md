@@ -1,0 +1,94 @@
+# Plain Keys dictionaries
+
+Word dictionaries for an iOS keyboard, one file per language, built from
+OpenSubtitles 2018 data. The keyboard app downloads them from this
+repository's releases when its user asks for a language; they are published
+here so that anyone can get the same files under the same licence as the data
+they come from.
+
+| Code | Language | File |
+|---|---|---|
+| `cs` | Czech | `cs.kbdict` |
+| `de` | German | `de.kbdict` |
+| `en` | English | `en.kbdict` |
+| `es` | Spanish | `es.kbdict` |
+| `fr` | French | `fr.kbdict` |
+| `it` | Italian | `it.kbdict` |
+| `pl` | Polish | `pl.kbdict` |
+| `pt` | Portuguese | `pt.kbdict` |
+| `sk` | Slovak | `sk.kbdict` |
+
+The files are in the [releases](../../releases). Each release also has a
+`manifest.json` listing every file with its size in bytes, its SHA-256 and its
+format version.
+
+## Downloading
+
+No account or API key is needed.
+
+- The newest manifest: `https://github.com/strihavkaJakub/plain-keys-dictionaries/releases/latest/download/manifest.json`
+- A file of that release: `https://github.com/strihavkaJakub/plain-keys-dictionaries/releases/download/<release>/<file>`,
+  where `<release>` is the manifest's `release` field.
+
+A release is never changed after it is published; a rebuild comes out as a new
+release. Reading the manifest first and then fetching the files of the release
+it names means a new release cannot mix with an older one half way through a
+download. Check the size and SHA-256 before using a file.
+
+```json
+{
+  "schema": 1,
+  "release": "2026-12-19",
+  "dictionaries": [
+    {"code": "de", "name": "German", "file": "de.kbdict", "bytes": 13543860,
+     "sha256": "2eb6…", "format": 1}
+  ]
+}
+```
+
+## The file format
+
+A `.kbdict` file is meant to be memory-mapped and read in place, so nothing is
+parsed when a keyboard opens it. All integers are little-endian. A 64-byte
+header starts with the bytes `KBD1` and the format version (a 32-bit `1` for
+now, the manifest's `format`), followed by the counts and offsets of the
+sections. Then come a trie over the words with their accents and capitals
+folded away (12 bytes a node, children contiguous and sorted), the word
+entries in trie order (string offset, frequency score 0 to 255, flags), the
+words themselves as length-prefixed UTF-8, a table of which word tends to follow
+which (at most 24 followers a word, each with a score), and a list of the most
+frequent words. A word keeps a capital letter when the source text writes it
+with one at least 85% of the time inside a sentence.
+
+## Sources
+
+- Word counts: [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords),
+  `content/2018/<lang>/<lang>_full.txt`, made from the OpenSubtitles 2018 corpus.
+- Word pairs and capitals: counted from the first 100 MB of each language's
+  text in [OPUS OpenSubtitles v2018](https://opus.nlpl.eu/OpenSubtitles-v2018.php).
+- The subtitles themselves come from [opensubtitles.org](https://www.opensubtitles.org/).
+  OPUS asks that it is linked, and that P. Lison and J. Tiedemann,
+  *OpenSubtitles2016: Extracting Large Parallel Corpora from Movie and TV
+  Subtitles* (LREC 2016) is cited.
+
+What was changed: the word counts were filtered (rare words, likely typos and
+very long words dropped), a few corrections were added for Czech and English
+(for example English contractions put back together), word pairs and capitals
+were counted from the text, and the result was turned into the binary format
+above. Apart from Czech and English, no speaker of the language has checked
+the result.
+
+## Licence
+
+The source data is licensed under
+[Creative Commons Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
+(CC BY-SA 4.0), and so are these dictionaries, which are derived from it. The
+full text is in [LICENSE](LICENSE).
+
+In short, you may copy, share and adapt them for any purpose, also
+commercially, as long as you:
+
+- **credit** the sources above and link the licence,
+- **say what you changed**, and
+- **share what you make from them under the same licence** (CC BY-SA 4.0 or a
+  compatible one).
