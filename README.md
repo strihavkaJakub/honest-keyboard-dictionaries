@@ -71,8 +71,10 @@ with one at least 85% of the time inside a sentence.
   *OpenSubtitles2016: Extracting Large Parallel Corpora from Movie and TV
   Subtitles* (LREC 2016) is cited.
 
-What was changed: the word counts were filtered (rare words, likely typos and
-very long words dropped), a few corrections were added for Czech and English
+What was changed: the word counts were filtered (words seen only a few times
+dropped, at most 360,000 words a language kept, and spellings that look like
+the same word typed without its accents or apostrophe removed), a few
+corrections were added for Czech and English
 (for example English contractions put back together), word pairs and capitals
 were counted from the text, and the result was turned into the binary format
 above. Apart from Czech and English, no speaker of the language has checked
