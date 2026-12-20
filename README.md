@@ -94,3 +94,9 @@ commercially, as long as you:
 - **say what you changed**, and
 - **share what you make from them under the same licence** (CC BY-SA 4.0 or a
   compatible one).
+
+## Privacy policy
+
+The app's privacy policy is in [`docs/privacy/index.html`](docs/privacy/index.html)
+and is published at <https://strihavkajakub.github.io/honest-keyboard-dictionaries/privacy/>.
+The CC BY-SA licence above covers the dictionary files, not this page.
